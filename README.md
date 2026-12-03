@@ -313,6 +313,7 @@ chronos audit verify
 ---
 
 ## 🧪 Testing & Verification
+See [docs/TESTING.md](docs/TESTING.md) for environment setup and per-test commands.
 
 Run the complete test suite (unit tests, integration tests, security vector tests, and SLM verification):
 

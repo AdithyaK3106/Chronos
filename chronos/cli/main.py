@@ -13,6 +13,7 @@ import urllib.request
 from typing import Any
 
 from chronos.audit.logger import verify_audit_chain
+from chronos.cli.report import render_report_html
 from chronos.context.graph import SQLiteGraphStore
 from chronos.context.indexer import index_repository
 from chronos.core.config import ChronosConfig
@@ -62,6 +63,11 @@ def main():
     p_run.add_argument("--slm-backend", choices=["openai_compatible", "ollama", "agy"], default=None, help="SLM serving backend")
     p_run.add_argument("--slm-endpoint", default=None, help="Base URL for SLM server")
     p_run.add_argument("--slm-model", default=None, help="Model identifier")
+
+    # report
+    p_report = subparsers.add_parser("report", help="Write a static HTML repository status page")
+    p_report.add_argument("--html", metavar="PATH", required=True, help="Output HTML file path")
+    p_report.add_argument("--repo", default=".", help="Repository root path")
 
     # serve
     p_serve = subparsers.add_parser("serve", help="Start FastMCP server for IDE / external agent integration")
@@ -285,6 +291,20 @@ def main():
         store.ingest(nodes, edges)
         con.close()
         print(f"Successfully synced {len(nodes)} AST nodes and {len(edges)} relation edges.")
+        sys.exit(0)
+
+    elif args.command == "report":
+        con = get_connection(db_file)
+        page = render_report_html(repo_root, con)
+        con.close()
+
+        output_path = Path(args.html)
+        try:
+            output_path.write_text(page, encoding="utf-8")
+        except OSError as e:
+            print(f"Error: could not write report to {output_path}: {e}", file=sys.stderr)
+            sys.exit(1)
+        print(f"Report written to {output_path}")
         sys.exit(0)
 
     elif args.command == "resolve":

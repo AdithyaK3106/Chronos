@@ -334,7 +334,7 @@ pytest tests/ -q
 chronos/
 ├── chronos/
 │   ├── audit/             # Append-only SHA-256 cryptographic audit logger
-│   ├── cli/               # CLI commands: init, doctor, sync, run, serve, audit, config, memory, resolve
+│   ├── cli/               # CLI commands: init, doctor, sync, run, serve, audit, config, memory, resolve, report
 │   ├── context/           # Polyglot AST indexer, SQLite FTS5 graph store, budgeter, resolver, SLM
 │   ├── coordination/      # Sub-file AST node locking ledger & conflict detection
 │   ├── core/              # SQLite WAL schema, database connection, config models (SLMConfig)

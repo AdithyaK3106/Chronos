@@ -88,9 +88,21 @@ Expected result:
 4 passed in 0.08s
 ```
 
-### A single test
+### Running a single test
 
-Use `-k` to select a test by name:
+Pass the test's node id to run exactly one test:
+
+```bash
+pytest tests/test_coordination.py::test_lease_renewal -q
+```
+
+Expected result:
+
+```text
+1 passed in 0.03s
+```
+
+Alternatively, use `-k` to select tests by name:
 
 ```bash
 pytest tests/test_coordination.py -q -k test_lease_renewal
@@ -99,7 +111,7 @@ pytest tests/test_coordination.py -q -k test_lease_renewal
 Expected result:
 
 ```text
-1 passed, 4 deselected in 0.04s
+1 passed, 4 deselected in 0.03s
 ```
 
 ## Suite layout
